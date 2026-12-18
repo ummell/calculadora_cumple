@@ -1,0 +1,52 @@
+{% load static %}
+<!doctype html>
+<html lang="es-CO">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Calcular Cumpleaños - SENA</title>
+    <link rel="stylesheet" href="{% static 'cumpleanios/estilos.css' %}">
+</head>
+<body>
+<main>
+    <header>
+        <svg viewBox="0 0 146 76" width="146" height="76" aria-hidden="true">
+            <path fill="#ffd16c" d="M17 20l2 7 7 2-7 2-2 7-2-7-7-2 7-2zM124 8l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>
+            <path fill="none" stroke="#ff988c" stroke-width="4" stroke-linecap="round" d="M32 10l4 6m84 34 5-5M21 54l-3 4"/>
+            <path fill="#ffd16c" d="M58 19q-7-2 0-12 7 10 0 12M73 13q-7-2 0-12 7 10 0 12M88 19q-7-2 0-12 7 10 0 12"/>
+            <path stroke="#ff988c" stroke-width="5" d="M58 21v14m15-20v20m15-14v14"/>
+            <rect x="40" y="33" width="66" height="34" rx="5" fill="#ffc273"/>
+            <path stroke="#f88777" stroke-width="6" d="M40 56h66"/>
+            <path fill="#fff7e7" d="M38 39q0-9 9-9h52q9 0 9 9v5q-7 10-14-1-7 11-14 0-7 11-14 0-7 11-14 0-7 11-14 1z"/>
+            <path stroke="#b5f3dc" stroke-linecap="round" stroke-width="5" d="M33 69h80"/>
+        </svg>
+        <h1>Calcular Cumpleaños</h1>
+    </header>
+    <form method="post">
+        {% csrf_token %}
+        <label for="nombre">Nombre completo:</label>
+        <input id="nombre" name="nombre" type="text" autocomplete="name" required
+               placeholder="Ingrese su nombre" value="{{ nombre|default:'' }}">
+        <label for="fecha_nacimiento">Fecha de nacimiento:</label>
+        <input id="fecha_nacimiento" name="fecha_nacimiento" type="date" required
+               value="{{ fecha_nacimiento|default:'' }}">
+        {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+        <button type="submit">Calcular edad</button>
+    </form>
+    {% if procesado %}
+        <section id="resultado" aria-live="polite">
+            {% if es_cumpleanios %}
+                <p>Hola, <strong>{{ nombre }}</strong>. Tienes <strong>{{ edad }}</strong> año{{ edad|pluralize:"s" }}.</p>
+                <p>Cuenta regresiva:</p>
+                <ol reversed start="{{ edad }}">
+                    {% for numero in cuenta_regresiva %}<li>{{ numero }}</li>{% endfor %}
+                </ol>
+                <h2>¡Feliz cumpleaños!</h2>
+            {% else %}
+                <p class="alternativa">Buena suerte para la próxima.</p>
+            {% endif %}
+        </section>
+    {% endif %}
+</main>
+</body>
+</html>
