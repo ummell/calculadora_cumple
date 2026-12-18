@@ -4,8 +4,8 @@ from django.shortcuts import render
 from django.utils import timezone
 
 
-def calcular_cumpleanios(request):
-    plantilla = "cumpleanios/index.html"
+def calcular_cumple(request):
+    plantilla = "cumple/index.html"
     if request.method != "POST":
         return render(request, plantilla, {})
 
@@ -34,11 +34,11 @@ def calcular_cumpleanios(request):
     if dia_actual < aniversario:
         edad -= 1
 
-    es_cumpleanios = dia_actual == aniversario
+    es_cumple = dia_actual == aniversario
     contexto.update({
         "procesado": True,
         "edad": edad,
-        "es_cumpleanios": es_cumpleanios,
-        "cuenta_regresiva": list(range(edad, -1, -1)) if es_cumpleanios else [],
+        "es_cumple": es_cumple,
+        "cuenta_regresiva": list(range(edad, -1, -1)) if es_cumple else [],
     })
     return render(request, plantilla, contexto)

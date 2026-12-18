@@ -1,6 +1,6 @@
 from django.apps import AppConfig
 
 
-class CumpleaniosConfig(AppConfig):
+class CumpleConfig(AppConfig):
     default_auto_field = 'django.db.models.BigAutoField'
-    name = 'cumpleanios'
+    name = 'cumple'

@@ -5,7 +5,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Calcular Cumpleaños - SENA</title>
-    <link rel="stylesheet" href="{% static 'cumpleanios/estilos.css' %}">
+    <link rel="stylesheet" href="{% static 'cumple/estilos.css' %}">
 </head>
 <body>
 <main>
@@ -35,7 +35,7 @@
     </form>
     {% if procesado %}
         <section id="resultado" aria-live="polite">
-            {% if es_cumpleanios %}
+            {% if es_cumple %}
                 <p>Hola, <strong>{{ nombre }}</strong>. Tienes <strong>{{ edad }}</strong> año{{ edad|pluralize:"s" }}.</p>
                 <p>Cuenta regresiva:</p>
                 <ol reversed start="{{ edad }}">

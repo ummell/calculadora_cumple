@@ -5,10 +5,10 @@ from django.test import Client, SimpleTestCase
 from django.urls import reverse
 
 
-@patch("cumpleanios.views.timezone.localdate", return_value=date(2026, 12, 17))
+@patch("cumple.views.timezone.localdate", return_value=date(2026, 12, 17))
 class BirthdayTests(SimpleTestCase):
     def submit(self, birth_date, name="  Ana  "):
-        return self.client.post(reverse("calcular_cumpleanios"), {
+        return self.client.post(reverse("calcular_cumple"), {
             "nombre": name, "fecha_nacimiento": birth_date,
         })
 
@@ -25,7 +25,7 @@ class BirthdayTests(SimpleTestCase):
         response = self.submit("2023-12-17")
         self.assertEqual(response.context["nombre"], "Ana")
         self.assertEqual(response.context["edad"], 3)
-        self.assertTrue(response.context["es_cumpleanios"])
+        self.assertTrue(response.context["es_cumple"])
         self.assertEqual(response.context["cuenta_regresiva"], [3, 2, 1, 0])
         self.assertContains(response, "<li>3</li><li>2</li><li>1</li><li>0</li>", html=True)
         self.assertContains(response, "¡Feliz cumpleaños!")
@@ -36,7 +36,7 @@ class BirthdayTests(SimpleTestCase):
             with self.subTest(birth=birth):
                 response = self.submit(birth)
                 self.assertEqual(response.context["edad"], age)
-                self.assertFalse(response.context["es_cumpleanios"])
+                self.assertFalse(response.context["es_cumple"])
                 self.assertEqual(response.context["cuenta_regresiva"], [])
                 self.assertContains(response, "Buena suerte para la próxima.")
                 self.assertNotContains(response, "Cuenta regresiva:")
